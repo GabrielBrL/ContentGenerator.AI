@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ContentGenerator.Client/ContentGenerator.Client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
