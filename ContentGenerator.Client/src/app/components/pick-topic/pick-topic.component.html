@@ -1,0 +1,75 @@
+<section class="py-10 animate-fade-up max-w-5xl mx-auto px-6">
+
+    <div class="flex items-start justify-between mb-2">
+        <div>
+            <h2 class="text-3xl font-extrabold tracking-tight">Pick a topic</h2>
+            <p class="font-mono text-sm text-[var(--muted)] mt-2">Select one to develop into a full post.</p>
+        </div>
+        <button (click)="svc.reset()"
+            class="font-mono text-xs text-[var(--muted)] hover:text-[var(--ink)] underline underline-offset-2 mt-1 cursor-pointer">
+            ← Start over
+        </button>
+    </div>
+
+    <!-- Topic grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+        @for (topic of svc.topics(); track topic.title; let i = $index) {
+        <div class="group bg-[var(--card)] border rounded-xl p-5 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            [class.border-[var(--accent)]]="svc.selectedTopic()?.title === topic.title"
+            [class.bg-orange-50]="svc.selectedTopic()?.title === topic.title"
+            [class.border-[var(--border)]]="svc.selectedTopic()?.title !== topic.title"
+            [style.animation-delay]="i * 60 + 'ms'" (click)="select(topic)">
+
+            <div class="flex items-start gap-3 mb-3">
+                <span
+                    class="flex-shrink-0 w-7 h-7 rounded-md border font-mono text-xs font-semibold flex items-center justify-center transition-colors"
+                    [class.bg-[var(--accent)]]="svc.selectedTopic()?.title === topic.title"
+                    [class.text-white]="svc.selectedTopic()?.title === topic.title"
+                    [class.border-[var(--accent)]]="svc.selectedTopic()?.title === topic.title"
+                    [class.bg-[var(--paper)]]="svc.selectedTopic()?.title !== topic.title"
+                    [class.border-[var(--border)]]="svc.selectedTopic()?.title !== topic.title">
+                    {{ (i + 1).toString().padStart(2, '0') }}
+                </span>
+                <h3 class="font-bold text-base leading-snug">{{ topic.title }}</h3>
+            </div>
+
+            <p class="font-mono text-xs text-[var(--muted)] leading-relaxed mb-4 line-clamp-3">{{ topic.hook }}</p>
+
+            <div class="flex flex-wrap gap-1.5">
+                @for (badge of badges(topic); track badge) {
+                <span
+                    class="px-2 py-0.5 bg-[var(--paper)] border border-[var(--border)] rounded-full font-mono text-xs">{{
+                    badge }}</span>
+                }
+            </div>
+        </div>
+        }
+    </div>
+
+    <!-- Error -->
+    @if (error()) {
+    <p class="font-mono text-xs text-[var(--accent)] mt-6">{{ error() }}</p>
+    }
+
+    <!-- CTA -->
+    <div class="mt-8 flex items-center gap-4">
+        @if (!loading()) {
+        <button (click)="buildPost()" [disabled]="!svc.selectedTopic()"
+            class="group flex items-center gap-3 bg-[var(--ink)] text-[var(--paper)] font-bold text-base px-8 py-4 rounded-md hover:bg-[var(--accent)] transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer">
+            <span>Build my post</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor"
+                stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+        </button>
+        } @else {
+        <div class="flex items-center gap-2">
+            <span class="loader-dot"></span>
+            <span class="loader-dot"></span>
+            <span class="loader-dot"></span>
+            <span class="font-mono text-xs text-[var(--muted)] ml-1">Developing idea & writing post…</span>
+        </div>
+        }
+    </div>
+
+</section>

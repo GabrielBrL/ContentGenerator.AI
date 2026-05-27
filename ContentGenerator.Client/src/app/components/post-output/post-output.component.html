@@ -1,0 +1,119 @@
+<section class="py-10 animate-fade-up max-w-5xl mx-auto px-6">
+
+    <div class="flex items-start justify-between mb-2">
+        <div>
+            <h2 class="text-3xl font-extrabold tracking-tight">Your post is ready</h2>
+            <p class="font-mono text-sm text-[var(--muted)] mt-2">
+                Copy and publish directly to <strong>{{ result()?.topic?.platform }}</strong>.
+            </p>
+        </div>
+        <div class="flex gap-3 mt-1">
+            <button (click)="pickAnother()"
+                class="font-mono text-xs text-[var(--muted)] hover:text-[var(--ink)] underline underline-offset-2 cursor-pointer">←
+                Pick another</button>
+            <span class="text-[var(--muted)]">·</span>
+            <button (click)="svc.reset()"
+                class="font-mono text-xs text-[var(--muted)] hover:text-[var(--ink)] underline underline-offset-2 cursor-pointer">Start
+                over</button>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex border-b border-[var(--border)] mt-8">
+        <button (click)="tab.set('post')"
+            class="px-5 py-3 font-mono text-sm -mb-px border-b-2 transition-colors cursor-pointer"
+            [class.border-[var(--ink)]]="tab() === 'post'" [class.border-transparent]="tab() !== 'post'"
+            [class.text-[var(--muted)]]="tab() !== 'post'">Post</button>
+        <button (click)="tab.set('brief')"
+            class="px-5 py-3 font-mono text-sm -mb-px border-b-2 transition-colors cursor-pointer"
+            [class.border-[var(--ink)]]="tab() === 'brief'" [class.border-transparent]="tab() !== 'brief'"
+            [class.text-[var(--muted)]]="tab() !== 'brief'">Brief</button>
+    </div>
+
+    <!-- Post tab -->
+    @if (tab() === 'post') {
+    <div class="mt-6 animate-fade-up">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+
+            <!-- Toolbar -->
+            <div
+                class="flex items-center justify-between px-5 py-3 border-b border-[var(--border)] bg-[var(--paper)]/50">
+                <div class="flex items-center gap-2">
+                    <div
+                        class="w-6 h-6 rounded-sm bg-[var(--ink)] flex items-center justify-center text-[var(--paper)] text-xs font-bold">
+                        {{ platformIcon() }}
+                    </div>
+                    <span class="font-mono text-xs font-semibold">{{ result()?.topic?.platform }}</span>
+                </div>
+                <button (click)="copy()"
+                    class="flex items-center gap-1.5 font-mono text-xs px-3 py-1.5 border border-[var(--border)] rounded-md hover:bg-[var(--ink)] hover:text-[var(--paper)] hover:border-[var(--ink)] transition-all cursor-pointer">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                    </svg>
+                    <span>{{ copied() ? 'Copied!' : 'Copy' }}</span>
+                </button>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6 max-h-[520px] overflow-y-auto">
+                <pre
+                    class="whitespace-pre-wrap leading-[1.75] font-mono text-[13px] text-[var(--ink)]/90">{{ postText() }}</pre>
+            </div>
+
+            <!-- Footer -->
+            <div class="px-5 py-2 border-t border-[var(--border)] bg-[var(--paper)]/50 flex justify-end">
+                <span class="font-mono text-xs text-[var(--muted)]">{{ postText().length.toLocaleString() }}
+                    characters</span>
+            </div>
+        </div>
+    </div>
+    }
+
+    <!-- Brief tab -->
+    @if (tab() === 'brief') {
+    <div class="mt-6 space-y-4 animate-fade-up">
+        @if (result()?.idea; as idea) {
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            @for (f of metaFields(idea); track f.label) {
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+                <div class="font-mono text-xs text-[var(--muted)] mb-1">{{ f.label }}</div>
+                <div class="font-bold text-sm">{{ f.value }}</div>
+            </div>
+            }
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+            <div class="font-mono text-xs text-[var(--muted)] mb-2">Content Angle</div>
+            <p class="font-mono text-sm leading-relaxed text-[var(--ink)]/80">{{ idea.content_angle }}</p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+            <div class="font-mono text-xs text-[var(--muted)] mb-2">CTA</div>
+            <p class="font-mono text-sm leading-relaxed text-[var(--ink)]/80">{{ idea.cta }}</p>
+        </div>
+
+        @for (list of listFields(idea); track list.label) {
+        @if (list.items.length) {
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+            <div class="font-mono text-xs text-[var(--muted)] mb-3">{{ list.label }}</div>
+            <ol class="space-y-2">
+                @for (item of list.items; track item; let j = $index) {
+                <li class="flex gap-3">
+                    <span class="flex-shrink-0 font-mono text-xs text-[var(--accent)] font-semibold w-5">
+                        {{ (j + 1).toString().padStart(2, '0') }}
+                    </span>
+                    <span class="font-mono text-sm text-[var(--ink)]/80 leading-snug">{{ item }}</span>
+                </li>
+                }
+            </ol>
+        </div>
+        }
+        }
+
+        }
+    </div>
+    }
+
+</section>

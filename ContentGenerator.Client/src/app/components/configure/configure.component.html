@@ -1,0 +1,131 @@
+<section class="py-10 animate-fade-up max-w-5xl mx-auto px-6">
+ 
+  <h1 class="text-4xl font-extrabold tracking-tight leading-none mb-1">
+    What do you want<br/>
+    <span class="text-[var(--accent)]">to write about?</span>
+  </h1>
+  <p class="font-mono text-sm text-[var(--muted)] mt-3 mb-10">
+    Configure your content parameters and generate topic ideas.
+  </p>
+ 
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+ 
+    <!-- Left -->
+    <div class="space-y-8">
+ 
+      <!-- Stacks -->
+      <div>
+        <label class="block font-semibold text-sm mb-1">Technologies <span class="text-[var(--accent)]">*</span></label>
+        <p class="font-mono text-xs text-[var(--muted)] mb-3">Select one or more stacks</p>
+        <div class="flex flex-wrap gap-2 mb-3">
+          @for (s of allStacks; track s) {
+            <button
+              class="px-3 py-1.5 border rounded-full font-mono text-xs transition-all hover:-translate-y-px cursor-pointer select-none"
+              [class.bg-[var(--ink)]]="selectedStacks.has(s)"
+              [class.text-[var(--paper)]]="selectedStacks.has(s)"
+              [class.border-[var(--ink)]]="selectedStacks.has(s)"
+              [class.bg-[var(--card)]]="!selectedStacks.has(s)"
+              [class.border-[var(--border)]]="!selectedStacks.has(s)"
+              (click)="toggleStack(s)">{{ s }}</button>
+          }
+        </div>
+        <div class="flex gap-2">
+          <input [(ngModel)]="customStack" type="text" placeholder="Add custom stack…"
+            (keydown.enter)="addCustomStack()"
+            class="flex-1 bg-[var(--card)] border border-[var(--border)] rounded-md px-3 py-2 font-mono text-sm placeholder:text-[var(--muted)]/50 focus:outline-none focus:border-[var(--ink)]" />
+          <button (click)="addCustomStack()"
+            class="px-4 py-2 bg-[var(--ink)] text-[var(--paper)] font-bold text-sm rounded-md hover:bg-[var(--accent)] transition-colors cursor-pointer">Add</button>
+        </div>
+      </div>
+ 
+      <!-- Platform -->
+      <div>
+        <label class="block font-semibold text-sm mb-3">Platform <span class="text-[var(--accent)]">*</span></label>
+        <div class="flex flex-wrap gap-2">
+          @for (p of platforms; track p) {
+            <button
+              class="px-4 py-2 border rounded-full font-mono text-sm transition-all cursor-pointer"
+              [class.bg-[var(--ink)]]="platform === p"
+              [class.text-[var(--paper)]]="platform === p"
+              [class.border-[var(--ink)]]="platform === p"
+              [class.border-[var(--border)]]="platform !== p"
+              [class.hover:border-[var(--ink)]]="platform !== p"
+              (click)="platform = p">{{ p }}</button>
+          }
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Right -->
+    <div class="space-y-8">
+ 
+      <!-- Level -->
+      <div>
+        <label class="block font-semibold text-sm mb-3">Content Level <span class="text-[var(--accent)]">*</span></label>
+        <div class="flex gap-2">
+          @for (l of levels; track l) {
+            <button
+              class="flex-1 py-3 border rounded-md font-mono text-sm text-center transition-all cursor-pointer"
+              [class.bg-[var(--ink)]]="level === l"
+              [class.text-[var(--paper)]]="level === l"
+              [class.border-[var(--ink)]]="level === l"
+              [class.border-[var(--border)]]="level !== l"
+              (click)="level = l">{{ l }}</button>
+          }
+        </div>
+      </div>
+ 
+      <!-- Language -->
+      <div>
+        <label class="block font-semibold text-sm mb-3">Language <span class="text-[var(--accent)]">*</span></label>
+        <div class="flex flex-wrap gap-2">
+          @for (lang of languages; track lang) {
+            <button
+              class="px-4 py-2 border rounded-full font-mono text-sm transition-all cursor-pointer"
+              [class.bg-[var(--ink)]]="language === lang"
+              [class.text-[var(--paper)]]="language === lang"
+              [class.border-[var(--ink)]]="language === lang"
+              [class.border-[var(--border)]]="language !== lang"
+              (click)="language = lang">{{ lang }}</button>
+          }
+        </div>
+      </div>
+ 
+      <!-- Count -->
+      <div>
+        <label class="block font-semibold text-sm mb-3">Number of topics</label>
+        <div class="flex items-center gap-4">
+          <input type="range" min="3" max="12" [(ngModel)]="topicCount"
+            class="flex-1 accent-[var(--ink)]" />
+          <span class="font-mono font-semibold text-2xl w-8 text-right">{{ topicCount }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Error -->
+  @if (error()) {
+    <p class="font-mono text-xs text-[var(--accent)] mt-6 animate-fade-up">{{ error() }}</p>
+  }
+ 
+  <!-- CTA -->
+  <div class="mt-10 flex items-center gap-4">
+    @if (!loading()) {
+      <button (click)="generate()"
+        class="group flex items-center gap-3 bg-[var(--ink)] text-[var(--paper)] font-bold text-base px-8 py-4 rounded-md hover:bg-[var(--accent)] transition-colors cursor-pointer">
+        <span>Generate topics</span>
+        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    } @else {
+      <div class="flex items-center gap-2">
+        <span class="loader-dot"></span>
+        <span class="loader-dot"></span>
+        <span class="loader-dot"></span>
+        <span class="font-mono text-xs text-[var(--muted)] ml-1">Generating…</span>
+      </div>
+    }
+  </div>
+ 
+</section>

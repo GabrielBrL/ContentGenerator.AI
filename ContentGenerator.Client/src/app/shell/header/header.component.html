@@ -1,0 +1,40 @@
+<header class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--paper)]/90 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+
+        <div class="flex items-center gap-3">
+            <div class="w-7 h-7 bg-[var(--ink)] rounded-sm flex items-center justify-center">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M2 2h4v4H2zM8 2h4v4H8zM2 8h4v4H2zM8 8h4v4H8z" fill="#F5F2ED" />
+                </svg>
+            </div>
+            <span class="font-bold text-lg tracking-tight">PostPipeline</span>
+        </div>
+
+        <!-- Steps -->
+        <nav class="hidden sm:flex items-center gap-2 font-mono text-xs text-[var(--muted)]">
+            <span [class.text-[var(--accent)]]="svc.step() === 'configure'"
+                [class.font-semibold]="svc.step() === 'configure'">01 / Configure</span>
+            <span class="opacity-40">→</span>
+            <span [class.text-[var(--accent)]]="svc.step() === 'pick-topic'"
+                [class.font-semibold]="svc.step() === 'pick-topic'" [class.opacity-30]="svc.step() === 'configure'">02 /
+                Pick topic</span>
+            <span class="opacity-40">→</span>
+            <span [class.text-[var(--accent)]]="svc.step() === 'post-output'"
+                [class.font-semibold]="svc.step() === 'post-output'"
+                [class.opacity-30]="svc.step() !== 'post-output'">03 / Your post</span>
+        </nav>
+
+        <!-- Health -->
+        <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full" [class.bg-green-500]="svc.ollamaStatus()?.connected"
+                [class.bg-red-400]="!svc.ollamaStatus()?.connected" [class.bg-gray-300]="svc.ollamaStatus() === null">
+            </span>
+            <span class="font-mono text-xs text-[var(--muted)]">
+                {{ svc.ollamaStatus() === null ? 'checking...' :
+                svc.ollamaStatus()?.connected ? (svc.ollamaStatus()?.models?.[0] ?? 'connected') :
+                'ollama offline' }}
+            </span>
+        </div>
+
+    </div>
+</header>
