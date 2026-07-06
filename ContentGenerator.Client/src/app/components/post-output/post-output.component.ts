@@ -24,12 +24,13 @@ export class PostOutputComponent {
   result = this.svc.pipelineResult;
 
   postText = computed(() => {
-    const raw = this.result()?.post ?? '';
+    const raw = this.result() ?? '';
     return raw.replace(/\\n/g, '\n');
   });
 
   platformIcon = computed(() =>
-    PLATFORM_ICONS[this.result()?.topic?.platform ?? ''] ?? '◆'
+    // PLATFORM_ICONS[this.result()?.topic?.platform ?? ''] ?? '◆'
+    '◆'
   );
 
   metaFields(idea: ContentIdea) {

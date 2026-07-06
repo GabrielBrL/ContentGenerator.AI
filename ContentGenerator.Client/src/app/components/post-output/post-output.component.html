@@ -4,7 +4,7 @@
         <div>
             <h2 class="text-3xl font-extrabold tracking-tight">Your post is ready</h2>
             <p class="font-mono text-sm text-[var(--muted)] mt-2">
-                Copy and publish directly to <strong>{{ result()?.topic?.platform }}</strong>.
+                Copy and publish directly <!--to <strong>{{ result()?.topic?.platform }}</strong>.-->
             </p>
         </div>
         <div class="flex gap-3 mt-1">
@@ -43,7 +43,7 @@
                         class="w-6 h-6 rounded-sm bg-[var(--ink)] flex items-center justify-center text-[var(--paper)] text-xs font-bold">
                         {{ platformIcon() }}
                     </div>
-                    <span class="font-mono text-xs font-semibold">{{ result()?.topic?.platform }}</span>
+                    <!-- <span class="font-mono text-xs font-semibold">{{ result()?.topic?.platform }}</span> -->
                 </div>
                 <button (click)="copy()"
                     class="flex items-center gap-1.5 font-mono text-xs px-3 py-1.5 border border-[var(--border)] rounded-md hover:bg-[var(--ink)] hover:text-[var(--paper)] hover:border-[var(--ink)] transition-all cursor-pointer">
@@ -71,7 +71,7 @@
     }
 
     <!-- Brief tab -->
-    @if (tab() === 'brief') {
+    <!-- @if (tab() === 'brief') {
     <div class="mt-6 space-y-4 animate-fade-up">
         @if (result()?.idea; as idea) {
 
@@ -114,6 +114,6 @@
 
         }
     </div>
-    }
+    } -->
 
 </section>

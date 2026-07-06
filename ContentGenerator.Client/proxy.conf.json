@@ -1,0 +1,17 @@
+{
+  "/health": {
+    "target": "http://localhost:5267",
+    "secure": true,
+    "changeOrigin": true
+  },
+  "/api/Ollama/topic": {
+    "target": "http://localhost:5267",
+    "secure": true,
+    "changeOrigin": true
+  },
+  "/api/Ollama/generate-post": {
+    "target": "http://localhost:5267",
+    "secure": true,
+    "changeOrigin": true
+  }
+}

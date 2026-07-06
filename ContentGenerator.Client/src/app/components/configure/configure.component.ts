@@ -1,5 +1,6 @@
 import { Component, inject, Injectable, signal } from '@angular/core';
 import { PipelineService } from '../../services/pipeline.service';
+import { TopicItem } from '../../models/pipeline';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -32,7 +33,7 @@ export class ConfigureComponent {
   platform = '';
   level = '';
   language = '';
-  topicCount = 5;
+  topicCount = 1;
   customStack = '';
 
   loading = signal(false);
@@ -65,10 +66,17 @@ export class ConfigureComponent {
       platform: this.platform,
       level: this.level.toLowerCase(),
       language: this.language,
-      count: this.topicCount,
+      quantity: this.topicCount,
     }).subscribe({
       next: res => {
-        this.svc.topics.set(res.topics);
+        const topics = Array.isArray(res.topics)
+          ? res.topics
+          : Array.isArray((res as { topic?: TopicItem[] }).topic)
+            ? (res as { topic?: TopicItem[] }).topic!
+            : [];
+
+        this.svc.topics.set(topics);
+        console.log('Generate response:', this.svc.topics());
         this.svc.goTo('pick-topic');
         this.loading.set(false);
       },

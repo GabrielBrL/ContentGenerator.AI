@@ -26,12 +26,13 @@ export interface GenerateRequest {
   stacks: string[];
   platform: string;
   level: string;
-  count: number;
+  quantity: number;
   language: string;
 }
 
 export interface GenerateResponse {
-  topics: TopicItem[];
+  topics?: TopicItem[];
+  topic?: TopicItem[];
 }
 
 export interface PipelineRequest {

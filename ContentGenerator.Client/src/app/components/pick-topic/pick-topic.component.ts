@@ -4,20 +4,25 @@ import { PipelineService } from '../../services/pipeline.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-pick-topic',  
+  selector: 'app-pick-topic',
   imports: [CommonModule],
   templateUrl: './pick-topic.component.html',
   styleUrls: ['./pick-topic.component.css']
 })
 
-@Injectable({providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class PickTopicComponent {
   svc = inject(PipelineService);
   loading = signal(false);
   error = signal('');
 
+  ngOnInit() {
+    console.log('Generate response:', this.svc.topics());
+  }
+
   select(topic: TopicItem) {
     this.svc.selectedTopic.set(topic);
+    console.log('Selected topic:', topic);
   }
 
   badges(t: TopicItem): string[] {
@@ -25,11 +30,15 @@ export class PickTopicComponent {
   }
 
   buildPost() {
-    const topic = this.svc.selectedTopic();
-    if (!topic) return;
+    const selectedTopic = this.svc.selectedTopic();
+    if (!selectedTopic) {
+      this.error.set('Please select a topic first.');
+      return;
+    }
+
     this.loading.set(true);
     this.error.set('');
-    this.svc.pipeline({ topic }).subscribe({
+    this.svc.pipeline({ topic: selectedTopic }).subscribe({
       next: res => {
         this.svc.pipelineResult.set(res);
         this.svc.goTo('post-output');

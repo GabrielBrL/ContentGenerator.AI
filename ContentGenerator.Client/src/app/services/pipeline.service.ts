@@ -9,14 +9,14 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class PipelineService {
-  private readonly api = 'http://localhost:5267/api/Ollama';
+  private readonly api = 'http://localhost:5267';
 
   // ── App State (signals) ───────────────────────────────────────────────────
-  step          = signal<AppStep>('configure');
-  topics        = signal<TopicItem[]>([]);
+  step = signal<AppStep>('configure');
+  topics = signal<TopicItem[]>([]);
   selectedTopic = signal<TopicItem | null>(null);
-  pipelineResult = signal<PipelineResponse | null>(null);
-  ollamaStatus  = signal<OllamaStatus | null>(null);
+  pipelineResult = signal<string | null>(null);
+  ollamaStatus = signal<OllamaStatus | null>(null);
 
   constructor(private http: HttpClient) {
     this.checkHealth().subscribe(s => this.ollamaStatus.set(s));
@@ -26,12 +26,12 @@ export class PipelineService {
     return this.http.get<OllamaStatus>(`${this.api}/health`);
   }
 
-  generate(req: GenerateRequest): Observable<GenerateResponse> {
-    return this.http.post<GenerateResponse>(`${this.api}/topic`, req);
+  generate(req: GenerateRequest): Observable<GenerateResponse> {    
+    return this.http.post<GenerateResponse>(`${this.api}/api/Ollama/topic`, req);
   }
 
-  pipeline(req: PipelineRequest): Observable<PipelineResponse> {
-    return this.http.post<PipelineResponse>(`${this.api}/generate-post`, req);
+  pipeline(req: PipelineRequest): Observable<string> {
+    return this.http.post<string>(`${this.api}/api/Ollama/generate-post`, req);
   }
 
   goTo(step: AppStep): void {
